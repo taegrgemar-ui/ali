@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفق قيادة سياسية - مبادرة شبابية</title>
+    <!-- روابط مكتبات خارجيه (CDN) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* الأنماط الأساسية والهوية البصرية */
+        :root {
+            --primary-color: #f7f7f7; 
+            --secondary-color: #d4af37; 
+            --text-color-light: #555; 
+            --text-color-dark: #222; 
+            --font-family: 'Tajawal', 'Cairo', sans-serif;
+            --container-padding: 5% 2%;
+            --header-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            /* تفعيل التمرير السلس عند الضغط على الأزرار */
+            scroll-behavior: smooth;
+            /* منع الهيدر الثابت من تغطية عناوين الأقسام عند الانتقال إليها */
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--primary-color);
+            color: var(--text-color-dark);
+            direction: rtl;
+            overflow-x: hidden; 
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--container-padding);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--text-color-dark);
+        }
+
+        p {
+            color: var(--text-color-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-gold {
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+        .btn-outline-gold {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--secondary-color);
+            color: #fff;
+        }
+
+        /* الهيدر (Navbar) */
+        header {
+            background-color: transparent;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.fixed {
+            position: fixed;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px; /* حجم الشعار المرفق */
+            width: auto;
+            margin-left: 10px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-color-dark);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* قسم الهيرو (البطل) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding-top: var(--header-height);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* من نحن */
+        .about .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about h2 {
+            margin-bottom: 20px;
+        }
+
+        /* الأهداف الاستراتيجية */
+        .goals {
+            background-color: #f9f9f9;
+        }
+
+        .goals .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .goals-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        .goal-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .goal-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .goal-card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* مجالات عمل المبادرة */
+        .fields-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .field-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .field-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .field-image {
+            height: 200px;
+            position: relative;
+        }
+
+        .field-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .field-icon {
+            position: absolute;
+            bottom: -25px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: #fff;
+            font-size: 2rem;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .field-content {
+            padding: 40px 30px 30px;
+        }
+
+        /* الأنشطة والبرامج */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .program-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .program-image {
+            height: 250px;
+        }
+
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-color-light);
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        /* الإحصائيات */
+        .stats {
+            background-color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        /* الشركاء والداعمين */
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .partner-logo {
+            width: 150px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* قسم الانضمام */
+        .join {
+            background-color: #f9f9f9;
+        }
+
+        .join-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .join form {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-color-dark);
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-family);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        input[type="file"] {
+            border: none;
+            padding: 0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-submit {
+            grid-column: span 2;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .error-message {
+            color: #ff3333;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* الموبايل */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 2%;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+            nav ul {
+                display: none; 
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .join form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .form-submit {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- الهيدر (Navbar) -->
+<header id="header">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo">
+            <!-- استخدام صورتك المرفقة كشعار -->
+            <img src="1000150018.jpg" alt="شعار أفق قيادة سياسية">
+        </div>
+        <nav>
+            <ul>
+                <!-- الأزرار مربوطة بـ ID الأقسام للتمرير إليها -->
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#goals">الأهداف</a></li>
+                <li><a href="#fields">المجالات</a></li>
+                <li><a href="#programs">الأنشطة</a></li>
+                <li><a href="#stats">إحصائيات</a></li>
+            </ul>
+        </nav>
+        <a href="#join" class="btn btn-gold">انضم إلينا</a>
+    </div>
+</header>
+
+<!-- القسم الرئيسي (Hero Section) -->
+<section class="hero" id="hero">
+    <div class="hero-content container" data-aos="zoom-in-up">
+        <!-- استخدام صورتك المرفقة في الواجهة الرئيسية -->
+        <img src="1000150018.jpg" alt="شعار أفق قيادة سياسية" style="max-height: 180px; margin-bottom: 20px; border-radius: 10px;">
+        
+        <h1>أفق قيادة سياسية</h1>
+        <p>أن نكون منطلق الرائدة في صناعة وإعداد جيل من القيادات السياسية الشابة</p>
+        <div>
+            <!-- أزرار تعمل وتنقلك للأقسام المطلوبة في نفس الصفحة -->
+            <a href="#join" class="btn btn-gold">انضم إلينا</a>
+            <a href="#about" class="btn btn-outline-gold" style="margin-right: 15px;">تعرف علينا</a>
+        </div>
+    </div>
+</section>
+
+<!-- من نحن -->
+<section class="about" id="about">
+    <div class="container" data-aos="fade-up">
+        <div class="about-grid">
+            <div>
+                <h2>من نحن</h2>
+                <p>مبادرة شبابية تهدف إلى بناء قيادات الغد، المُمكّنة بالمعرفة والأخلاق.</p>
+                <h3>الرؤية</h3>
+                <p>أن نكون منطلق الرائدة في صناعة وإعداد جيل من القيادات السياسية الشابة، المُمكّنة بالمعرفة والمعايير الأخلاقية، والقادرة على قيادة التحول الإيجابي وبناء مستقبل مستدام للمجتمع.</p>
+                <h3>الرسالة</h3>
+                <p>تسعى مبادرة 'أفق' إلى اكتشاف وتطوير المواهب والكوادر السياسية الشابة من خلال تقديم برامج تدريبية وتثقيفية متكاملة، وتعزيز قيم المشاركة المدنية، والتحليل الاستراتيجي، والعمل الحزبي والبرلماني، وتوفير بيئة تحفيزية تجمع بين المعرفة النظرية والتطبيق العملي لخدمة الوطن.</p>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop" alt="شباب يناقشون ويخططون">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الأهداف الاستراتيجية -->
+<section class="goals" id="goals">
+    <div class="container" data-aos="fade-up" data-aos-offset="100">
+        <h2 style="text-align: center; margin-bottom: 50px;">الأهداف الاستراتيجية</h2>
+        <div class="goals-cards">
+            <div class="goal-card" data-aos="fade-up">
+                <i class="fas fa-user-graduate"></i>
+                <h3>إعداد وتأهيل الكوادر</h3>
+                <p>تقديم برامج تدريبية نوعية في العلوم السياسية، الدبلوماسية، وصناعة السياسات العامة.</p>
+            </div>
+            <div class="goal-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-fist-raised"></i>
+                <h3>تمكين الشباب والمرأة</h3>
+                <p>تعزيز مشاركة الفئات الشابة والمرأة في الحياة السياسية ومراكز صنع القرار.</p>
+            </div>
+            <div class="goal-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-brain"></i>
+                <h3>ترسيخ الوعي والتمكين الفكري</h3>
+                <p>نشر ثقافة الحوار البنّاء، وإدارة الأزمات، والتحليل السياسي المبني على الأدلة والتفكير النقدي.</p>
+            </div>
+            <div class="goal-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-handshake"></i>
+                <h3>بناء جسور التواصل والتوافق</h3>
+                <p>خلق مساحات للحوار بين القيادات الشابة والخبراء وصناع القرار الحاليين لنقل الخبرات والتجارب.</p>
+            </div>
+            <div class="goal-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-balance-scale"></i>
+                <h3>تعزيز الأخلاقيات</h3>
+                <p>غرس مبادئ الحوكمة، الشفافية، والنزاهة، وإعطاء الأولوية للمصلحة الوطنية العليا في العمل السياسي.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- مجالات عمل المبادرة -->
+<section class="fields" id="fields">
+    <div class="container" data-aos="fade-up">
+        <h2 style="text-align: center; margin-bottom: 50px;">مجالات عمل المبادرة</h2>
+        <div class="fields-cards">
+            <div class="field-card">
+                <div class="field-image">
+                    <img src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?q=80&w=2070&auto=format&fit=crop" alt="التكنولوجيا والابتكار">
+                    <div class="field-icon"><i class="fas fa-laptop-code"></i></div>
+                </div>
+                <div class="field-content">
+                    <h3>التكنولوجيا والابتكار</h3>
+                    <p>برامج وأنشطة تهدف إلى تعزيز مهارات الشباب في التكنولوجيا والابتكار والتحول الرقمي.</p>
+                </div>
+            </div>
+            <div class="field-card">
+                <div class="field-image">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070&auto=format&fit=crop" alt="المشاركة السياسية">
+                    <div class="field-icon"><i class="fas fa-users"></i></div>
+                </div>
+                <div class="field-content">
+                    <h3>المشاركة والانخراط السياسي للشباب</h3>
+                    <p>تشجيع الشباب على المشاركة المدنية والسياسية وفهم دورهم في المجتمع وصناعة القرار.</p>
+                </div>
+            </div>
+            <div class="field-card">
+                <div class="field-image">
+                    <img src="https://images.unsplash.com/photo-1497493292307-31c376b6e479?q=80&w=2070&auto=format&fit=crop" alt="المهارات القيادية">
+                    <div class="field-icon"><i class="fas fa-bullhorn"></i></div>
+                </div>
+                <div class="field-content">
+                    <h3>المهارات القيادية والشخصية</h3>
+                    <p>تطوير مهارات القيادة، التواصل، العمل الجماعي، التفكير النقدي، وحل المشكلات.</p>
+                </div>
+            </div>
+            <div class="field-card">
+                <div class="field-image">
+                    <img src="https://images.unsplash.com/photo-1520333781090-e2ad16ba8e99?q=80&w=2070&auto=format&fit=crop" alt="المشاركة المجتمعية">
+                    <div class="field-icon"><i class="fas fa-people-carry"></i></div>
+                </div>
+                <div class="field-content">
+                    <h3>المشاركة المجتمعية</h3>
+                    <p>تنفيذ أنشطة ومبادرات تساهم في خدمة المجتمع وتعزيز روح التطوع والمسؤولية.</p>
+                </div>
+            </div>
+            <div class="field-card">
+                <div class="field-image">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop" alt="التعليم والتطوير">
+                    <div class="field-icon"><i class="fas fa-book-open"></i></div>
+                </div>
+                <div class="field-content">
+                    <h3>التعليم والتطوير</h3>
+                    <p>تقديم تدريبات وورش عمل تساعد الشباب على تطوير مهاراتهم ومعارفهم.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الأنشطة والبرامج -->
+<section class="programs" id="programs">
+    <div class="container" data-aos="fade-up">
+        <h2 style="text-align: center; margin-bottom: 50px;">الأنشطة والبرامج</h2>
+        <div class="programs-grid">
+            <div class="program-card" data-aos="fade-up-right">
+                <div class="program-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" alt="ورش عمل تكنولوجية">
+                </div>
+                <div class="program-content">
+                    <h3>ورش عمل تكنولوجية</h3>
+                    <p>تعلم أساسيات البرمجة والذكاء الاصطناعي في ورش عملية مكثفة.</p>
+                    <div class="program-meta">
+                        <span><i class="far fa-calendar-alt"></i> مايو 2024</span>
+                        <span><i class="fas fa-layer-group"></i> ورشة عمل</span>
+                    </div>
+                    <!-- الأزرار هنا ستنقلك لنموذج التسجيل لطلب المزيد من المعلومات -->
+                    <a href="#join" class="btn btn-outline-gold" style="margin-top: 15px;">انضم للبرنامج</a>
+                </div>
+            </div>
+            <div class="program-card" data-aos="fade-up-left">
+                <div class="program-image">
+                    <img src="https://images.unsplash.com/photo-1520333781090-e2ad16ba8e99?q=80&w=2070&auto=format&fit=crop" alt="جلسات حوارية حول مشاركة الشباب">
+                </div>
+                <div class="program-content">
+                    <h3>جلسات حوارية</h3>
+                    <p>مناقشة دور الشباب في الحياة السياسية وصناعة القرار مع خبراء.</p>
+                    <div class="program-meta">
+                        <span><i class="far fa-calendar-alt"></i> يونيو 2024</span>
+                        <span><i class="fas fa-layer-group"></i> جلسة حوارية</span>
+                    </div>
+                    <a href="#join" class="btn btn-outline-gold" style="margin-top: 15px;">انضم للبرنامج</a>
+                </div>
+            </div>
+            <div class="program-card" data-aos="fade-up-right">
+                <div class="program-image">
+                    <img src="https://images.unsplash.com/photo-1497493292307-31c376b6e479?q=80&w=2070&auto=format&fit=crop" alt="تدريبات مهارات قيادية">
+                </div>
+                <div class="program-content">
+                    <h3>تدريبات مهارات قيادية</h3>
+                    <p>برنامج تدريبي لتطوير التواصل الفعال والعمل الجماعي.</p>
+                    <div class="program-meta">
+                        <span><i class="far fa-calendar-alt"></i> يوليو 2024</span>
+                        <span><i class="fas fa-layer-group"></i> تدريب</span>
+                    </div>
+                    <a href="#join" class="btn btn-outline-gold" style="margin-top: 15px;">انضم للبرنامج</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الإحصائيات -->
+<section class="stats" id="stats">
+    <div class="container" data-aos="fade-up">
+        <h2 style="text-align: center; margin-bottom: 50px;">الإحصائيات</h2>
+        <div class="stats-grid">
+            <div class="stat-item" data-aos="zoom-in">
+                <i class="fas fa-user-graduate stat-number" style="font-size: 3rem;">+500</i>
+                <span class="stat-title">مستفيد</span>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-layer-group stat-number" style="font-size: 3rem;">+25</i>
+                <span class="stat-title">نشاطاً</span>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-people-carry stat-number" style="font-size: 3rem;">+100</i>
+                <span class="stat-title">متطوع</span>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-handshake stat-number" style="font-size: 3rem;">+10</i>
+                <span class="stat-title">شراكات</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- قسم الانضمام إلى المبادرة -->
+<section class="join" id="join">
+    <div class="join-content container" data-aos="fade-up">
+        <h2 style="text-align: center; margin-bottom: 50px;">كن جزءًا من التغيير</h2>
+        <form action="https://formsubmit.co/hpljo06@gmail.com" method="POST">
+            <input type="text" name="_honey" style="display:none">
+            
+            <div class="form-group">
+                <label for="name">الاسم الكامل *</label>
+                <input type="text" id="name" name="الاسم" required>
+            </div>
+            <div class="form-group">
+                <label for="national_id">الرقم الوطني *</label>
+                <input type="text" id="national_id" name="الرقم الوطني" required pattern="\d{12}">
+                <p class="error-message">الرقم الوطني يجب أن يتكون من 12 رقم.</p>
+            </div>
+            <div class="form-group">
+                <label for="phone">رقم الهاتف *</label>
+                <input type="tel" id="phone" name="رقم الهاتف" required>
+            </div>
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني *</label>
+                <input type="email" id="email" name="البريد الإلكتروني" required>
+            </div>
+            <div class="form-group">
+                <label for="governorate">المحافظة *</label>
+                <input type="text" id="governorate" name="المحافظة" required>
+            </div>
+            <div class="form-group">
+                <label for="gender">الجنس *</label>
+                <select id="gender" name="الجنس" required>
+                    <option value="" disabled selected>اختر الجنس</option>
+                    <option value="ذكر">ذكر</option>
+                    <option value="أنثى">أنثى</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="birthdate">تاريخ الميلاد *</label>
+                <input type="date" id="birthdate" name="تاريخ الميلاد" required>
+            </div>
+            <div class="form-group">
+                <label for="major">التخصص الدراسي أو المهني *</label>
+                <input type="text" id="major" name="التخصص" required>
+            </div>
+            <div class="form-group">
+                <label for="education_level">المستوى التعليمي *</label>
+                <input type="text" id="education_level" name="المستوى التعليمي" required>
+            </div>
+            <div class="form-group">
+                <label for="interest_area">مجال الاهتمام *</label>
+                <input type="text" id="interest_area" name="مجال الاهتمام" required>
+            </div>
+            <div class="form-group full-width">
+                <label for="experience">الخبرات والمهارات</label>
+                <textarea id="experience" name="الخبرات"></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label for="reason">لماذا ترغب بالانضمام إلى المبادرة؟ *</label>
+                <textarea id="reason" name="سبب الرغبة" required></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label>هل لديك خبرة سابقة في العمل التطوعي؟ *</label>
+                <input type="text" id="volunteer_experience" name="خبرة تطوعية" required>
+            </div>
+            <div class="form-group full-width">
+                <label for="cv">رفع السيرة الذاتية إن أمكن</label>
+                <input type="file" id="cv" name="السيرة الذاتية">
+            </div>
+            <div class="form-group full-width checkbox-group">
+                <input type="checkbox" id="agreement" name="agreement" required>
+                <label for="agreement">أوافق على استخدام بياناتي لأغراض التواصل مع المتقدم.</label>
+            </div>
+            <div class="form-submit">
+                <button type="submit" class="btn btn-gold">إرسال طلب الانضمام</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- تفعيل AOS و JavaScript -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 1000,
+        once: true 
+    });
+
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            header.classList.add('fixed');
+        } else {
+            header.classList.remove('fixed');
+        }
+    });
+
+    const nationalIdInput = document.getElementById('national_id');
+    const errorMessage = nationalIdInput.nextElementSibling;
+
+    nationalIdInput.addEventListener('input', () => {
+        if (!/^\d{12}$/.test(nationalIdInput.value)) {
+            errorMessage.style.display = 'block';
+        } else {
+            errorMessage.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
